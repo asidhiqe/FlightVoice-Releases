@@ -1077,6 +1077,56 @@ body:has(#flight_log.active) #btn-start-server {
   .lp-demo-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .lp-demo-copy h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
   .lp-demo-copy p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+
+  /* Playable regional voice sample strip */
+  .lp-voices { margin: 0 0 28px; }
+  .lp-voices-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap; margin: 0 0 12px;
+  }
+  .lp-voices-head h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--text-primary); }
+  .lp-voices-head span { font-size: 12.5px; color: var(--text-muted); }
+  .lp-voice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .lp-voice-card {
+    position: relative; display: flex; align-items: center; gap: 12px;
+    padding: 14px 15px; border-radius: var(--r-card); overflow: hidden;
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card); transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .lp-voice-card:hover { border-color: var(--border-strong); }
+  .lp-voice-card.is-playing {
+    border-color: var(--color-secondary-border);
+    background: linear-gradient(180deg, var(--bg-surface-raised) 0%, var(--bg-surface) 100%);
+  }
+  .lp-voice-play {
+    appearance: none; flex: none; width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--border-strong); background: var(--bg-surface-raised);
+    color: var(--text-primary); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .lp-voice-play:hover { border-color: var(--color-secondary-border); color: var(--color-secondary); }
+  .lp-voice-card.is-playing .lp-voice-play {
+    background: var(--color-secondary-subtle); border-color: var(--color-secondary);
+    color: var(--color-secondary);
+  }
+  .lp-voice-play .ico-pause { display: none; }
+  .lp-voice-card.is-playing .lp-voice-play .ico-play { display: none; }
+  .lp-voice-card.is-playing .lp-voice-play .ico-pause { display: block; }
+  .lp-voice-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .lp-voice-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .lp-voice-name { font-size: 14px; font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+  .lp-voice-tag {
+    display: inline-flex; align-items: center; padding: 1px 7px; border-radius: var(--r-chip);
+    background: var(--bg-surface-raised); border: 1px solid var(--border-subtle);
+    color: var(--color-secondary); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .lp-voice-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lp-voice-prog {
+    position: absolute; left: 0; bottom: 0; height: 2px; width: 0%;
+    background: var(--color-secondary); transition: width 0.08s linear;
+  }
   /* Real FlightVoice 3-scene airside apron animation (parked aircraft, floodlights, rolling van & baggage tug) */
   .lp-hero-bg {
     position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
@@ -1198,7 +1248,7 @@ body:has(#flight_log.active) #btn-start-server {
   [data-theme="light"] .fv-logo-grille { fill: #f8fafc; }
 
   @media (max-width: 820px) {
-    .lp-grid, .lp-steps, .lp-gallery, .lp-demo-box { grid-template-columns: 1fr; }
+    .lp-grid, .lp-steps, .lp-gallery, .lp-demo-box, .lp-voice-grid { grid-template-columns: 1fr; }
     .lp-hero { padding: 48px 0 36px; }
   }
 </style>
@@ -1528,6 +1578,87 @@ body:has(#flight_log.active) #btn-start-server {
         </div>
       </div>
 
+      <!-- Playable Regional Voice Samples -->
+      <div class="lp-voices" id="voices">
+        <div class="lp-voices-head">
+          <h3>Hear our regional crews</h3>
+          <span>Click play to sample 6 included accents &mdash; real audio from FlightVoice</span>
+        </div>
+        <div class="lp-voice-grid">
+          <div class="lp-voice-card" data-audio="audio/india-sidhiqe.mp3">
+            <button type="button" class="lp-voice-play" aria-label="Play Indian English sample" data-tip="Play Indian English sample">
+              <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="lp-voice-meta">
+              <div class="lp-voice-top"><span class="lp-voice-name">Capt. Sidhiqe</span><span class="lp-voice-tag">India</span></div>
+              <span class="lp-voice-sub">Indian English &middot; Captain</span>
+            </div>
+            <div class="lp-voice-prog"></div>
+          </div>
+
+          <div class="lp-voice-card" data-audio="audio/europe-amelia.mp3">
+            <button type="button" class="lp-voice-play" aria-label="Play British English sample" data-tip="Play British English sample">
+              <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="lp-voice-meta">
+              <div class="lp-voice-top"><span class="lp-voice-name">Amelia</span><span class="lp-voice-tag">UK</span></div>
+              <span class="lp-voice-sub">British English &middot; Cabin Crew</span>
+            </div>
+            <div class="lp-voice-prog"></div>
+          </div>
+
+          <div class="lp-voice-card" data-audio="audio/middle-east-amira.mp3">
+            <button type="button" class="lp-voice-play" aria-label="Play Middle East English sample" data-tip="Play Middle East sample">
+              <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="lp-voice-meta">
+              <div class="lp-voice-top"><span class="lp-voice-name">Amira</span><span class="lp-voice-tag">Gulf</span></div>
+              <span class="lp-voice-sub">Saudi English &middot; Cabin Crew</span>
+            </div>
+            <div class="lp-voice-prog"></div>
+          </div>
+
+          <div class="lp-voice-card" data-audio="audio/usa-brian.mp3">
+            <button type="button" class="lp-voice-play" aria-label="Play American English sample" data-tip="Play American English sample">
+              <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="lp-voice-meta">
+              <div class="lp-voice-top"><span class="lp-voice-name">Brian</span><span class="lp-voice-tag">USA</span></div>
+              <span class="lp-voice-sub">American English &middot; Captain</span>
+            </div>
+            <div class="lp-voice-prog"></div>
+          </div>
+
+          <div class="lp-voice-card" data-audio="audio/australia-jack.mp3">
+            <button type="button" class="lp-voice-play" aria-label="Play Australian English sample" data-tip="Play Australian English sample">
+              <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="lp-voice-meta">
+              <div class="lp-voice-top"><span class="lp-voice-name">Jack</span><span class="lp-voice-tag">Australia</span></div>
+              <span class="lp-voice-sub">Australian English &middot; Captain</span>
+            </div>
+            <div class="lp-voice-prog"></div>
+          </div>
+
+          <div class="lp-voice-card" data-audio="audio/asia-hana.mp3">
+            <button type="button" class="lp-voice-play" aria-label="Play Japanese English sample" data-tip="Play Japanese English sample">
+              <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <div class="lp-voice-meta">
+              <div class="lp-voice-top"><span class="lp-voice-name">Hana</span><span class="lp-voice-tag">Japan</span></div>
+              <span class="lp-voice-sub">Japanese English &middot; Cabin Crew</span>
+            </div>
+            <div class="lp-voice-prog"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="lp-gallery">
         <figure class="lp-shot-frame" style="margin:0;">
           <div class="lp-shot-media is-card">
@@ -1735,6 +1866,52 @@ document.querySelectorAll('.lp-shot-media img').forEach((img) => {
   if (img.complete && img.naturalWidth > 0) reveal();
   else img.addEventListener('load', reveal, { once: true });
 });
+
+(() => {
+  let activeAudio = null;
+  let activeCard = null;
+  const resetCard = (card) => {
+    if (!card) return;
+    card.classList.remove('is-playing');
+    const bar = card.querySelector('.lp-voice-prog');
+    if (bar) bar.style.width = '0%';
+  };
+  document.querySelectorAll('.lp-voice-card').forEach((card) => {
+    const btn = card.querySelector('.lp-voice-play');
+    const bar = card.querySelector('.lp-voice-prog');
+    btn.addEventListener('click', () => {
+      if (activeCard === card && activeAudio && !activeAudio.paused) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        resetCard(card);
+        activeAudio = null;
+        activeCard = null;
+        return;
+      }
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        resetCard(activeCard);
+      }
+      const audio = new Audio(card.dataset.audio);
+      activeAudio = audio;
+      activeCard = card;
+      card.classList.add('is-playing');
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration && bar) bar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      });
+      audio.addEventListener('ended', () => {
+        resetCard(card);
+        if (activeCard === card) { activeAudio = null; activeCard = null; }
+      });
+      audio.addEventListener('error', () => {
+        resetCard(card);
+        if (activeCard === card) { activeAudio = null; activeCard = null; }
+      });
+      audio.play().catch(() => resetCard(card));
+    });
+  });
+})();
 </script>
 </body>
 </html>
