@@ -6,6 +6,9 @@
 <title>FlightVoice Ultimate — Free AI Crew &amp; Callouts for MSFS 2024 &amp; 2020</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <meta name="description" content="Bring your Microsoft Flight Simulator cockpit and cabin to life with regional crew announcements, 34 live Captain &amp; FO callouts, SimBrief FMC guides, and GSX integration. Free for Windows.">
 <style id="fv-ssot-bundle">
 /* =====================================================================
@@ -68,8 +71,8 @@
   --status-info-text: #7dd3fc;
 
   /* --- Typography Primitives (whole-pixel scale, W3C standard naming) --- */
-  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-size-xs: 11px;
   --font-size-sm: 12px;
   --font-size-md: 14px;
@@ -1061,7 +1064,7 @@ body:has(#flight_log.active) #btn-start-server {
   }
   .lp-shot-cap { padding: 16px 18px; border-top: 1px solid var(--border-subtle); }
   .lp-shot-cap h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
-  .lp-shot-cap p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  .lp-shot-cap p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-soft); }
   .lp-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .lp-demo-box {
     display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center;
@@ -1084,7 +1087,7 @@ body:has(#flight_log.active) #btn-start-server {
   }
   .lp-hero-bg .scene-airside-sketch {
     position: absolute; left: 50%; transform: translateX(-50%);
-    bottom: -10px; width: 100%; max-width: 1440px; min-width: 960px; height: auto;
+    bottom: 0; width: 100%; max-width: 1440px; min-width: 960px; height: auto;
     opacity: 0.72;
     mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
@@ -1132,7 +1135,7 @@ body:has(#flight_log.active) #btn-start-server {
     display: flex; align-items: center; justify-content: center; color: var(--color-secondary);
   }
   .lp-card h3 { margin: 0; font-size: 15px; font-weight: 700; }
-  .lp-card p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  .lp-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-soft); }
 
   /* 3-step install */
   .lp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -1147,7 +1150,7 @@ body:has(#flight_log.active) #btn-start-server {
     display: inline-flex; align-items: center; justify-content: center;
   }
   .lp-step h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
-  .lp-step p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .lp-step p { margin: 0; font-size: 13.5px; color: var(--text-soft); line-height: 1.55; }
 
   /* FAQ */
   .lp-faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
@@ -1161,7 +1164,14 @@ body:has(#flight_log.active) #btn-start-server {
   }
   .lp-faq summary::after { content: "+"; font-family: var(--font-mono); color: var(--text-dim); font-size: 16px; }
   .lp-faq details[open] summary::after { content: "−"; color: var(--color-primary); }
-  .lp-faq details p { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+  .lp-faq details p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--text-soft); }
+  .lp-final-cta {
+    max-width: 760px; margin: 48px auto 0; padding: 32px 24px; text-align: center;
+    border-radius: var(--r-card); background: var(--bg-surface);
+    border: 1px solid var(--border-subtle); box-shadow: var(--shadow-card);
+  }
+  .lp-final-cta h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .lp-final-cta p { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
 
   .lp-nav [data-tip]::after {
     bottom: auto;
@@ -1444,7 +1454,7 @@ body:has(#flight_log.active) #btn-start-server {
     <div class="lp-wrap">
       <div class="lp-badge"><span class="lp-dot"></span>Free for MSFS 2024 &amp; MSFS 2020</div>
       <h1>Your cockpit &amp; cabin, <span>alive on every flight.</span></h1>
-      <p>Regional crew announcements, 34 authentic Captain &amp; First Officer callouts, SimBrief FMC guides, and optional GSX Pro &amp; BeyondATC support &mdash; in one lightweight Windows app.</p>
+      <p>Regional crew announcements, 34 live Captain &amp; FO callouts, and SimBrief FMC guides &mdash; your flights sound like a real airline. Free, zero subscriptions.</p>
       <div class="lp-cta-row">
         <a class="lp-btn primary" href="https://github.com/asidhiqe/FlightVoice-Releases/releases/latest" data-tip="Download latest Windows installer from GitHub Releases">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1489,8 +1499,30 @@ body:has(#flight_log.active) #btn-start-server {
     <div class="lp-wrap">
       <div class="lp-sec-head">
         <h2>See FlightVoice in action</h2>
-        <p>Designed to sit cleanly alongside MSFS without cluttering your cockpit.</p>
+        <p>Hear the crew first, then explore every screen built for MSFS.</p>
       </div>
+
+      <!-- Audio / Video Demo Callout -->
+      <div class="lp-demo-box" style="margin-bottom:24px;">
+        <a class="lp-shot-media" style="aspect-ratio:16/9;display:flex;" href="https://www.youtube.com/live/Ri9_mI9oHfA?si=GZs80Y_gtqLpKtAQ&amp;t=2515" target="_blank" rel="noopener noreferrer" data-tip="Watch full Air India Express flight demo on YouTube">
+          <img src="screenshots/video-demo.png" alt="FlightVoice real flight audio demo thumbnail">
+          <div class="lp-shot-ph">
+            <div class="lp-shot-ph-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <b>Real Flight Demo Thumbnail</b>
+            <code>docs/screenshots/video-demo.png</code>
+          </div>
+        </a>
+        <div class="lp-demo-copy">
+          <div class="lp-badge"><span class="lp-dot"></span>Hear the difference</div>
+          <h3>Listen to a full flight</h3>
+          <p>Screenshots only show half the story &mdash; watch a real takeoff-to-touchdown demo with regional cabin announcements and crisp Captain &amp; FO callouts.</p>
+          <a class="lp-btn" href="https://www.youtube.com/live/Ri9_mI9oHfA?si=GZs80Y_gtqLpKtAQ&amp;t=2515" target="_blank" rel="noopener noreferrer" data-tip="Jump straight to pushback &amp; taxi on YouTube">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+
       <div class="lp-gallery">
         <figure class="lp-shot-frame" style="margin:0;">
           <div class="lp-shot-media is-card">
@@ -1538,8 +1570,8 @@ body:has(#flight_log.active) #btn-start-server {
         </figure>
 
         <figure class="lp-shot-frame" style="margin:0;">
-          <div class="lp-shot-media is-card">
-            <img src="screenshots/setup-wizard.png" alt="FlightVoice 1-minute Setup Wizard">
+          <div class="lp-shot-media is-card" style="background:var(--bg-canvas);">
+            <img src="screenshots/setup-wizard.png" alt="FlightVoice 1-minute Setup Wizard" style="object-fit:contain;background:var(--bg-canvas);">
             <div class="lp-shot-ph">
               <div class="lp-shot-ph-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
               <b>1-Minute Setup Wizard</b>
@@ -1552,35 +1584,14 @@ body:has(#flight_log.active) #btn-start-server {
           </figcaption>
         </figure>
       </div>
-
-      <!-- Audio / Video Demo Callout -->
-      <div class="lp-demo-box" style="margin-top:24px;">
-        <a class="lp-shot-media" style="aspect-ratio:16/9;display:flex;" href="https://www.youtube.com/live/Ri9_mI9oHfA?si=GZs80Y_gtqLpKtAQ&amp;t=2515" target="_blank" rel="noopener noreferrer" data-tip="Watch full Air India Express flight demo on YouTube">
-          <img src="screenshots/video-demo.png" alt="FlightVoice real flight audio demo thumbnail">
-          <div class="lp-shot-ph">
-            <div class="lp-shot-ph-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-            <b>Real Flight Demo Thumbnail</b>
-            <code>docs/screenshots/video-demo.png</code>
-          </div>
-        </a>
-        <div class="lp-demo-copy">
-          <div class="lp-badge"><span class="lp-dot"></span>Hear the difference</div>
-          <h3>Listen to a full flight</h3>
-          <p>Screenshots only show half the story &mdash; watch a real takeoff-to-touchdown demo with regional cabin announcements and crisp Captain &amp; FO callouts.</p>
-          <a class="lp-btn" href="https://www.youtube.com/live/Ri9_mI9oHfA?si=GZs80Y_gtqLpKtAQ&amp;t=2515" target="_blank" rel="noopener noreferrer" data-tip="Jump straight to pushback &amp; taxi on YouTube">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            Watch on YouTube
-          </a>
-        </div>
-      </div>
     </div>
   </section>
 
   <section class="lp-sec" id="features">
     <div class="lp-wrap">
       <div class="lp-sec-head">
-        <h2>Built for serious simmers</h2>
-        <p>Everything runs quietly alongside MSFS with zero setup headaches.</p>
+        <h2>Everything you need, gate to gate</h2>
+        <p>Runs quietly alongside MSFS with zero FPS hit and zero setup headaches.</p>
       </div>
       <div class="lp-grid">
         <article class="lp-card">
@@ -1601,7 +1612,7 @@ body:has(#flight_log.active) #btn-start-server {
         <article class="lp-card">
           <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
           <h3>FlightVoice Connector</h3>
-          <p>Tiny 36 KB Community addon auto-installed for you &mdash; reads seatbelt signs, doors, and lights from iFly, Fenix, and PMDG.</p>
+          <p>Tiny 36 KB Community addon auto-installed for you &mdash; reads switches, doors, and lights from Fenix, PMDG, iFly, FlyByWire, and Headwind with zero FPS impact.</p>
         </article>
         <article class="lp-card">
           <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
@@ -1627,7 +1638,7 @@ body:has(#flight_log.active) #btn-start-server {
         <div class="lp-step">
           <div class="lp-step-num">1</div>
           <h3>Download the installer</h3>
-          <p>Grab the latest <code>FlightVoice-Ultimate-Setup.exe</code> from GitHub Releases.</p>
+          <p>Grab the latest Windows installer <code>.exe</code> from GitHub Releases.</p>
         </div>
         <div class="lp-step">
           <div class="lp-step-num">2</div>
@@ -1666,9 +1677,30 @@ body:has(#flight_log.active) #btn-start-server {
           <p>Yes &mdash; open <strong>Settings &rarr; General &rarr; Cockpit callouts</strong> and toggle them off anytime.</p>
         </details>
         <details>
+          <summary>Which aircraft are supported?</summary>
+          <p>Works with popular airliners including <strong>Fenix A320</strong>, <strong>PMDG 737</strong>, <strong>iFly 737 MAX</strong>, <strong>FlyByWire A32NX</strong>, <strong>Headwind A339</strong>, plus default MSFS 2024 &amp; 2020 aircraft.</p>
+        </details>
+        <details>
+          <summary>Does it affect FPS?</summary>
+          <p>No &mdash; FlightVoice runs outside the sim with a lightweight background footprint, and the auto-installed FlightVoice Connector WASM module is just 36 KB.</p>
+        </details>
+        <details>
+          <summary>How do I update or uninstall?</summary>
+          <p>To update, run the newest installer over your existing install &mdash; your settings and SimBrief ID stay safe. To uninstall, remove <strong>FlightVoice Ultimate</strong> from Windows <em>Installed apps</em> anytime.</p>
+        </details>
+        <details>
           <summary>Is custom voice cloning included?</summary>
           <p>Included regional crew voices work immediately with no extra download. Custom voice cloning will arrive as an optional add-on pack in a future update.</p>
         </details>
+      </div>
+
+      <div class="lp-final-cta">
+        <h2>Ready for your next flight?</h2>
+        <p>Free for MSFS 2024 &amp; 2020 on Windows 10 / 11 (64-bit). Takes less than a minute to set up.</p>
+        <a class="lp-btn" href="https://github.com/asidhiqe/FlightVoice-Releases/releases/latest" data-tip="Download latest Windows installer from GitHub Releases">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download latest installer
+        </a>
       </div>
     </div>
   </section>
