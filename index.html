@@ -1,0 +1,1701 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlightVoice Ultimate — Free AI Crew &amp; Callouts for MSFS 2024 &amp; 2020</title>
+<meta name="description" content="Bring your Microsoft Flight Simulator cockpit and cabin to life with regional crew announcements, 34 live Captain &amp; FO callouts, SimBrief FMC guides, and GSX integration. Free for Windows.">
+<style id="fv-ssot-bundle">
+/* =====================================================================
+   FLIGHTVOICE ULTIMATE — CANONICAL DESIGN TOKENS (Single Source of Truth)
+   W3C 2-tier semantic tokens shared by App Dashboard & docs/design-system.html
+   Legacy short aliases (--bg, --sf, --ac, ...) map 1:1 to semantic tokens
+   so every existing stylesheet stays 100% compatible with zero drift.
+   ===================================================================== */
+:root {
+  /* --- Brand Tokens --- */
+  --color-primary: #facc15;
+  --color-primary-hover: #fde047;
+  --color-primary-subtle: rgba(250, 204, 21, 0.12);
+  --color-primary-border: rgba(250, 204, 21, 0.36);
+  --color-on-primary: #0f172a;
+
+  --color-secondary: #38bdf8;
+  --color-secondary-subtle: rgba(56, 189, 248, 0.12);
+  --color-secondary-border: rgba(56, 189, 248, 0.32);
+
+  --color-accent-magenta: #e879f9;
+
+  /* --- Neutral Surfaces --- */
+  --bg-canvas: #0c1016;
+  --bg-topbar: #10141c;
+  --bg-footer: #121720;
+  --bg-surface: #141922;
+  --bg-surface-raised: #1a212e;
+  --bg-input: #0b0f15;
+
+  /* --- Text Hierarchy --- */
+  --text-primary: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* --- Borders --- */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* --- Semantic Status Pairs (base / bg / border / text) --- */
+  --status-success: #22c55e;
+  --status-success-bg: rgba(34, 197, 94, 0.12);
+  --status-success-border: rgba(34, 197, 94, 0.35);
+  --status-success-text: #4ade80;
+
+  --status-warning: #f59e0b;
+  --status-warning-bg: rgba(245, 158, 11, 0.12);
+  --status-warning-border: rgba(245, 158, 11, 0.38);
+  --status-warning-text: #fbbf24;
+
+  --status-danger: #ef4444;
+  --status-danger-bg: rgba(239, 68, 68, 0.12);
+  --status-danger-border: rgba(239, 68, 68, 0.38);
+  --status-danger-text: #f87171;
+
+  --status-info: #38bdf8;
+  --status-info-bg: rgba(56, 189, 248, 0.10);
+  --status-info-border: rgba(56, 189, 248, 0.32);
+  --status-info-text: #7dd3fc;
+
+  /* --- Typography Primitives (whole-pixel scale, W3C standard naming) --- */
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.45;
+
+  /* --- Spacing Scale (4px grid) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* --- Radius Scale (Shape = Meaning) --- */
+  --r-chip: 6px;
+  --r-btn: 8px;
+  --r-tray: 9px;
+  --r-tab: 6px;
+  --r-card: 12px;
+  --r-modal: 16px;
+  --r-pill: 999px;
+
+  /* --- Elevation / Shadows --- */
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --shadow-dropdown: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.72);
+
+  /* --- Z-Index Layers --- */
+  --z-base: 0;
+  --z-sticky: 40;
+  --z-dropdown: 200;
+  --z-modal: 1200;
+  --z-toast: 1400;
+
+  /* --- Backwards-compatible aliases for workspace/kit/forms/shell CSS --- */
+  --bg: var(--bg-canvas);
+  --sf: var(--bg-surface);
+  --sf2: var(--bg-surface-raised);
+  --tx: var(--text-primary);
+  --mu: var(--text-muted);
+  --lt: var(--text-dim);
+  --bd: var(--border-subtle);
+  --ac: var(--color-primary);
+  --acbg: var(--color-primary-subtle);
+  --on-ac: var(--color-on-primary);
+  --ok: var(--status-success-text);
+  --warn: var(--status-warning-text);
+  --bad: var(--status-danger-text);
+  --bar: var(--color-primary);
+  --trk: rgba(255, 255, 255, 0.08);
+  --mono: var(--font-mono);
+
+  --fs-xs: var(--font-size-xs);
+  --fs-sm: var(--font-size-sm);
+  --fs-md: var(--font-size-md);
+  --fs-lg: var(--font-size-lg);
+  --fs-xl: var(--font-size-2xl);
+  --fs-2xl: var(--font-size-3xl);
+  --sp-1: var(--space-1);
+  --sp-2: var(--space-2);
+  --sp-3: var(--space-3);
+  --sp-4: var(--space-4);
+  --sp-5: var(--space-6);
+  --r-sm: var(--r-chip);
+  --r-md: var(--r-btn);
+  --r-lg: var(--r-card);
+  --h-ctl: 40px;
+  --h-sm: 32px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 400ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* --- Light Theme Token Override (same semantic roles) --- */
+:root[data-theme="light"], [data-theme="light"] {
+  --color-primary: #eab308;
+  --color-primary-hover: #ca8a04;
+  --color-primary-subtle: rgba(234, 179, 8, 0.14);
+  --color-primary-border: rgba(202, 138, 4, 0.42);
+  --color-on-primary: #0f172a;
+
+  --color-secondary: #0284c7;
+  --color-secondary-subtle: rgba(2, 132, 199, 0.10);
+  --color-secondary-border: rgba(2, 132, 199, 0.30);
+
+  --color-accent-magenta: #a21caf;
+
+  --bg-canvas: #f1f5f9;
+  --bg-topbar: #ffffff;
+  --bg-footer: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-raised: #f8fafc;
+  --bg-input: #f8fafc;
+
+  --text-primary: #0f172a;
+  --text-soft: #1e293b;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --status-success: #16a34a;
+  --status-success-bg: rgba(22, 163, 74, 0.10);
+  --status-success-border: rgba(22, 163, 74, 0.35);
+  --status-success-text: #15803d;
+
+  --status-warning: #d97706;
+  --status-warning-bg: rgba(217, 119, 6, 0.10);
+  --status-warning-border: rgba(217, 119, 6, 0.35);
+  --status-warning-text: #b45309;
+
+  --status-danger: #dc2626;
+  --status-danger-bg: rgba(220, 38, 38, 0.10);
+  --status-danger-border: rgba(220, 38, 38, 0.35);
+  --status-danger-text: #b91c1c;
+
+  --status-info: #0284c7;
+  --status-info-bg: rgba(2, 132, 199, 0.10);
+  --status-info-border: rgba(2, 132, 199, 0.32);
+  --status-info-text: #0369a1;
+
+  --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-dropdown: 0 18px 40px rgba(15, 23, 42, 0.14);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.22);
+
+  --trk: #e2e8f0;
+  --ac: #a16207;
+  --bar: #eab308;
+}
+
+/* =====================================================================
+   FLIGHTVOICE ULTIMATE — SHARED COMPONENT LIBRARY (Single Source of Truth)
+   Linked by BOTH app/ui/dashboard/index.html AND docs/design-system.html
+   Uses ONLY semantic variables from css/tokens.css (zero duplicate :root).
+   ===================================================================== */
+
+/* Buttons (4 levels, 8px radius, verbs only) */
+.fv-btn, .btn {
+  padding: 7px 14px;
+  border-radius: var(--r-btn);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-raised);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.fv-btn:hover, .btn:hover {
+  background: var(--bg-surface);
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+.fv-btn:active, .btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+.fv-btn.sm, .btn.sm { padding: 5px 11px; font-size: var(--font-size-xs); }
+.fv-btn.lg, .btn.lg { padding: 10px 20px; font-size: var(--font-size-md); }
+.fv-btn.primary, .btn.primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+.fv-btn.primary:hover, .btn.primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}
+.fv-btn.danger, .btn.danger {
+  background: var(--status-danger-bg);
+  border-color: var(--status-danger-border);
+  color: var(--status-danger-text);
+}
+.fv-btn.danger:hover, .btn.danger:hover {
+  border-color: var(--status-danger);
+}
+.fv-btn:disabled, .btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+.link-quiet {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  border-radius: var(--r-chip);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.link-quiet:hover { color: var(--text-primary); background: var(--border-subtle); }
+
+.link-inline {
+  background: none;
+  border: none;
+  padding: 1px 4px;
+  margin: -1px -4px;
+  border-radius: 4px;
+  color: var(--status-info-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.link-inline:hover {
+  color: var(--color-secondary);
+  background: var(--color-secondary-subtle);
+  text-decoration-thickness: 2px;
+}
+
+/* Pills (999px, read-only status) */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: default;
+}
+.pill.green { background: var(--status-success-bg); border: 1px solid var(--status-success-border); color: var(--status-success-text); }
+.pill.amber { background: var(--status-warning-bg); border: 1px solid var(--status-warning-border); color: var(--status-warning-text); }
+.pill.red { background: var(--status-danger-bg); border: 1px solid var(--status-danger-border); color: var(--status-danger-text); }
+.pill.gold { background: var(--color-primary-subtle); border: 1px solid var(--color-primary-border); color: var(--color-primary); }
+.pill.info { background: var(--status-info-bg); border: 1px solid var(--status-info-border); color: var(--status-info-text); }
+.pill.neutral { background: var(--border-subtle); border: 1px solid var(--border-subtle); color: var(--text-muted); }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot.green { background: var(--status-success); }
+.dot.amber { background: var(--status-warning); }
+.dot.red { background: var(--status-danger); }
+.dot.info { background: var(--status-info); }
+
+/* Chips (6px, static data / codes) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--r-chip);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chip.tip { cursor: help; }
+.chip.mono { font-family: var(--font-mono); font-size: var(--font-size-xs); padding: 2px 7px; }
+.chip.apt { color: var(--color-primary); border-color: var(--color-primary-border); background: var(--color-primary-subtle); }
+.chip.sid { color: var(--status-success-text); background: var(--status-success-bg); border-color: transparent; }
+
+/* Tabs (6px inside 9px tray) */
+.tab-tray {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--r-tray);
+  background: var(--bg-topbar);
+  border: 1px solid var(--border-subtle);
+}
+.tab {
+  padding: 6px 14px;
+  border-radius: var(--r-tab);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--text-primary); }
+.tab.active { background: var(--bg-surface-raised); color: var(--text-primary); box-shadow: var(--shadow-card); }
+/* Normalize tab tray height inside .ws pages */
+.ws .tab-tray .tab { min-height: 0; padding: 6px 14px; line-height: 1.25; }
+/* Neutralize legacy .ws-pin box styling inside unified region cards so pinned & default rows align flush */
+.ws .fv-reg-row.ws-pin {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 0;
+  padding: 0;
+  min-height: 0;
+  height: 36px;
+}
+.ws .fv-reg-row.ws-pin:last-child { border-bottom: none; }
+
+/* Forms & Custom Select */
+label.f-label { display: block; font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); color: var(--text-muted); margin-bottom: 6px; }
+.input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: var(--r-btn);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-md);
+  outline: none;
+}
+.input:focus { border-color: var(--color-primary); }
+.input.code { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+.input.err { border-color: var(--status-danger-border); }
+.f-hint { font-size: var(--font-size-xs); color: var(--text-dim); margin-top: 4px; }
+.f-err { font-size: var(--font-size-xs); color: var(--status-danger-text); margin-top: 4px; }
+
+.cselect { position: relative; width: 100%; }
+.cselect-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--r-btn);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.cselect-btn:hover { border-color: var(--text-muted); }
+.cselect.open .cselect-btn { border-color: var(--border-strong); box-shadow: none; }
+.cselect-chev { width: 14px; height: 14px; color: var(--text-muted); transition: transform 0.18s ease; flex-shrink: 0; }
+.cselect.open .cselect-chev { transform: rotate(180deg); color: var(--color-primary); }
+.cselect-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-dropdown);
+  padding: 5px;
+  z-index: var(--z-dropdown);
+  display: none;
+}
+.cselect.open .cselect-menu { display: block; }
+.cselect-search {
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 5px;
+  border-radius: 7px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  outline: none;
+}
+.cselect-search:focus { border-color: var(--color-primary); }
+.cselect-empty { padding: 10px; text-align: center; font-size: var(--font-size-sm); color: var(--text-dim); display: none; }
+.cselect-opt {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: var(--font-size-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+.cselect-opt:hover { background: var(--bg-surface-raised); color: var(--text-primary); }
+.cselect-opt.sel { background: var(--color-primary-subtle); color: var(--color-primary); font-weight: var(--font-weight-semibold); }
+.cselect-opt small { font-family: var(--font-mono); font-size: var(--font-size-xs); color: var(--text-dim); }
+.cselect-opt.sel small { color: inherit; opacity: 0.8; }
+
+/* Focus-visible ring standard */
+.fv-btn:focus-visible, .btn:focus-visible, .tab:focus-visible, .link-quiet:focus-visible, .cselect-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-primary-subtle), 0 0 0 1px var(--color-primary);
+}
+
+/* Custom Checkboxes, Radios & Toggles */
+.check-row { display: inline-flex; align-items: center; gap: 9px; font-size: var(--font-size-md); cursor: pointer; user-select: none; }
+.check-row input[type="checkbox"],
+.check-row input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  background: var(--bg-input);
+  border: 1.5px solid var(--border-strong);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: 0.15s ease;
+}
+.check-row input[type="checkbox"] { border-radius: 5px; }
+.check-row input[type="radio"] { border-radius: 50%; }
+.check-row input[type="checkbox"]:checked { background: var(--color-primary); border-color: var(--color-primary); }
+.check-row input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1.5px;
+  width: 4.5px;
+  height: 9px;
+  border: solid var(--color-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.check-row input[type="radio"]:checked { border-color: var(--color-primary); }
+.check-row input[type="radio"]:checked::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.toggle { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: var(--font-size-md); user-select: none; }
+.toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  width: 38px;
+  height: 21px;
+  border-radius: var(--r-pill);
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-strong);
+  position: relative;
+  transition: 0.18s ease;
+}
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: 0.18s ease;
+}
+.toggle input:checked + .toggle-track { background: var(--color-primary-subtle); border-color: var(--color-primary-border); }
+.toggle input:checked + .toggle-track::after { transform: translateX(17px); background: var(--color-primary); }
+
+/* Progress, Slider, Spinner */
+.prog-head { display: flex; justify-content: space-between; font-size: var(--font-size-xs); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+.prog-head span:last-child { color: var(--text-muted); }
+.prog-track { height: 6px; border-radius: var(--r-pill); background: var(--trk); overflow: hidden; }
+.prog-fill { height: 100%; border-radius: var(--r-pill); background: var(--status-success); }
+.prog-fill.gold { background: var(--color-primary); }
+.prog-fill.cyan { background: var(--color-secondary); }
+input[type="range"] { width: 100%; accent-color: var(--color-primary); cursor: pointer; }
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--color-primary);
+  animation: spin 0.75s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Alerts */
+.alert { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; border-radius: 10px; font-size: var(--font-size-sm); }
+.alert.ok { background: var(--status-success-bg); border: 1px solid var(--status-success-border); color: var(--status-success-text); }
+.alert.warn { background: var(--status-warning-bg); border: 1px solid var(--status-warning-border); color: var(--status-warning-text); }
+.alert.err { background: var(--status-danger-bg); border: 1px solid var(--status-danger-border); color: var(--status-danger-text); }
+.alert.info { background: var(--status-info-bg); border: 1px solid var(--status-info-border); color: var(--status-info-text); }
+
+/* Keycap + Accordion + Tiles */
+kbd {
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  background: var(--bg-surface-raised);
+}
+.acc { border: 1px solid var(--border-subtle); border-radius: var(--r-tray); background: var(--bg-input); overflow: hidden; }
+.acc summary { padding: 11px 14px; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc-body { padding: 10px 14px; border-top: 1px solid var(--border-subtle); font-size: var(--font-size-sm); color: var(--text-muted); }
+.tile { padding: 12px 14px; border-radius: var(--r-tray); background: var(--bg-surface-raised); border: 1px solid var(--border-subtle); }
+.tile span { display: block; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); }
+.tile b { display: block; font-size: var(--font-size-2xl); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.tile small { font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); color: var(--text-muted); }
+
+/* CSS-only Tooltips (hover & keyboard focus) */
+[data-tip] {
+  position: relative;
+}
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  padding: 5px 9px;
+  border-radius: var(--r-chip);
+  background: var(--bg-topbar);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: var(--shadow-dropdown);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: var(--z-dropdown);
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Unified Voices Page — Shared Design System Layout & Icon Actions */
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: var(--r-chip);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-btn:hover { background: var(--bg-surface-raised); border-color: var(--border-subtle); color: var(--text-primary); }
+.icon-btn.play:hover,
+.icon-btn.add:hover { color: var(--color-primary); border-color: var(--color-primary-border); background: var(--color-primary-subtle); }
+.icon-btn.play.is-playing { color: var(--color-primary); border-color: var(--color-primary-border); background: var(--color-primary-subtle); }
+.icon-btn.danger { color: var(--text-dim); }
+.icon-btn.danger:hover { color: var(--status-danger-text); border-color: var(--status-danger-border); background: var(--status-danger-bg); }
+.icon-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--color-primary-subtle), 0 0 0 1px var(--color-primary); }
+
+/* Dropzone */
+.dropzone {
+  position: relative;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-input);
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.dropzone:hover, .dropzone.is-drag {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-subtle);
+}
+.dropzone b { display: block; font-size: var(--font-size-sm); color: var(--text-primary); }
+.dropzone span { display: block; font-size: var(--font-size-xs); color: var(--text-dim); margin-top: 3px; }
+.dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+/* Voices Unified Page Grid */
+.fv-v-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fv-v-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-card);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-4);
+}
+.fv-v-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+.fv-v-card-head h2, .fv-v-card-head h3 { margin: 0; font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); color: var(--text-primary); }
+.fv-v-card-head p { margin: 2px 0 0; font-size: var(--font-size-sm); color: var(--text-muted); }
+.fv-v-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+.fv-role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 980px) { .fv-role-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .fv-role-grid { grid-template-columns: 1fr; } }
+.fv-role-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px;
+}
+.fv-role-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.fv-role-top span { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); }
+.fv-role-box small { display: block; margin-top: 6px; font-size: var(--font-size-xs); color: var(--text-muted); }
+
+.fv-reg-filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: var(--space-4); }
+.fv-r-chip {
+  padding: 4px 11px;
+  border-radius: var(--r-chip);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-raised);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+.fv-r-chip:hover { color: var(--text-primary); border-color: var(--border-strong); }
+.fv-r-chip.active { background: var(--color-primary-subtle); border-color: var(--color-primary-border); color: var(--color-primary); }
+[data-theme="light"] .fv-r-chip.active { color: var(--ac); }
+
+.fv-reg-body.is-off { opacity: 0.4; pointer-events: none; }
+.fv-reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 1024px) { .fv-reg-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .fv-reg-grid { grid-template-columns: 1fr; } }
+.fv-reg-card {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  transition: border-color 0.14s ease;
+}
+.fv-reg-card:hover { border-color: var(--border-strong); }
+.fv-reg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.fv-reg-head b { font-size: var(--font-size-md); color: var(--text-primary); }
+.fv-reg-count { font-size: var(--font-size-xs); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.fv-reg-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  height: 36px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.fv-reg-row:last-child { border-bottom: none; }
+.fv-reg-role { font-size: var(--font-size-xs); color: var(--text-dim); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.fv-reg-voice { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--font-size-sm); }
+.fv-reg-voice strong { font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.fv-reg-voice .fv-accent { color: var(--text-dim); font-size: var(--font-size-xs); margin-left: 5px; }
+.fv-reg-voice.is-default { color: var(--text-dim); font-style: italic; font-size: var(--font-size-xs); }
+.fv-reg-acts { display: flex; align-items: center; gap: 2px; }
+
+.fv-lib-grid { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
+@media (max-width: 960px) { .fv-lib-grid { grid-template-columns: 1fr; } }
+.fv-lib-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fv-v-list { display: grid; gap: 6px; max-height: calc(100vh - 280px); overflow-y: auto; padding-right: 4px; }
+.fv-v-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.14s ease;
+}
+.fv-v-row:hover { border-color: var(--border-strong); }
+.fv-v-meta { min-width: 0; }
+.fv-v-meta b { display: block; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.fv-v-meta span { display: block; font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 1px; }
+.fv-v-acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+/* Pin Modal */
+.fv-v-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: 16px;
+}
+.fv-v-modal-bg[hidden] { display: none !important; }
+.fv-v-modal-card {
+  width: min(440px, 100%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-modal);
+  padding: 20px;
+  box-shadow: var(--shadow-modal);
+}
+.fv-v-modal-card h3 { margin: 0 0 4px; font-size: var(--font-size-xl); color: var(--text-primary); }
+.fv-v-modal-card p { margin: 0 0 14px; font-size: var(--font-size-sm); color: var(--text-muted); }
+.fv-v-modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* Settings readable column & compact grids */
+.fv-settings-inner { max-width: 920px; }
+.fv-set-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.fv-set-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 820px) {
+  .fv-set-grid-2, .fv-set-grid-3 { grid-template-columns: 1fr; }
+}
+/* Step Start flight down on management pages so only 1 yellow Primary CTA is on screen */
+body:has(#voice.active) #btn-start-server,
+body:has(#settings.active) #btn-start-server,
+body:has(#flight_log.active) #btn-start-server {
+  background: var(--bg-surface-raised) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-soft) !important;
+}
+/* Cohesive rounded card framing for Setup Wizard */
+.ws .su-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-modal);
+  padding: 28px 30px 24px;
+  box-shadow: var(--shadow-card);
+  margin-top: 24px;
+}
+
+/* Shared Map Library (Leaflet) — OpenStreetMap Zero-API Basemap & Dark Tooltips */
+.fv-map-frame {
+  position: relative;
+  border-radius: var(--r-card);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  overflow: hidden;
+}
+:root:not([data-theme="light"]) .fv-map-dark-tiles .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.42) contrast(1.18);
+}
+.leaflet-tooltip.fv-map-tip {
+  background: var(--bg-topbar);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-chip);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-dropdown);
+}
+.leaflet-tooltip.fv-map-tip::before { display: none; }
+
+.fv-cam-select { max-width: 320px; }
+.fv-hint-tight { display: block; margin: -4px 0 12px; }
+.fv-mt-2 { margin-top: 8px; }
+
+/* Theme-aware logo strokes (dark ↔ light via tokens.css) */
+.fv-logo-stand { stroke: var(--text-primary); }
+.fv-logo-grille { stroke: var(--bg-topbar); }
+
+/* Clear light-mode active tab separation */
+[data-theme="light"] .tab-tray {
+  background: var(--bg-canvas);
+  border-color: var(--border-strong);
+}
+[data-theme="light"] .tab.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--border-subtle);
+}
+
+/* Safe viewport-aware tooltip placement (prevents top/right clipping) */
+.ws-shell [data-tip]::after,
+.ws-flight-band [data-tip]::after {
+  bottom: auto;
+  top: calc(100% + 7px);
+  transform: translateX(-50%) translateY(-3px);
+}
+.ws-shell [data-tip]:hover::after,
+.ws-shell [data-tip]:focus-visible::after,
+.ws-flight-band [data-tip]:hover::after,
+.ws-flight-band [data-tip]:focus-visible::after {
+  transform: translateX(-50%) translateY(0);
+}
+.ws-actions [data-tip]::after,
+.ws-flight-actions [data-tip]::after {
+  left: auto;
+  right: 0;
+  transform: translateY(-3px);
+}
+.ws-actions [data-tip]:hover::after,
+.ws-actions [data-tip]:focus-visible::after,
+.ws-flight-actions [data-tip]:hover::after,
+.ws-flight-actions [data-tip]:focus-visible::after {
+  transform: translateY(0);
+}
+.ws-right-tabs [data-tip]::after {
+  left: auto;
+  right: 0;
+  transform: translateY(3px);
+}
+.ws-right-tabs [data-tip]:hover::after,
+.ws-right-tabs [data-tip]:focus-visible::after {
+  transform: translateY(0);
+}
+
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  a { color: inherit; text-decoration: none; }
+
+  .lp-nav {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--bg-topbar); border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px);
+  }
+  .lp-nav-in {
+    max-width: 1080px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .lp-brand { display: flex; align-items: center; gap: 10px; }
+  .lp-brand .fv-logo-svg { width: 32px; height: 32px; flex: none; }
+  .lp-brand-name { font-weight: 800; font-size: 15px; letter-spacing: -0.015em; }
+  .lp-brand-name span { color: var(--color-primary); }
+  .lp-nav-links { display: flex; align-items: center; gap: 10px; }
+  .lp-nav-link { font-size: 13px; color: var(--text-muted); padding: 6px 10px; border-radius: var(--r-btn); }
+  .lp-nav-link:hover { color: var(--text-primary); background: var(--border-subtle); }
+
+  .lp-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .lp-hero {
+    position: relative; overflow: hidden;
+    padding: 68px 0 190px; text-align: center;
+    background: radial-gradient(640px 260px at 50% 0%, rgba(56, 189, 248, 0.12), transparent 72%);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .lp-hero > .lp-wrap { position: relative; z-index: 2; }
+  .lp-hero h1 {
+    margin: 18px auto 14px; max-width: 780px;
+    font-size: clamp(32px, 5vw, 48px); font-weight: 800;
+    line-height: 1.12; letter-spacing: -0.03em; color: var(--text-primary);
+  }
+  .lp-hero h1 span { color: var(--color-primary); }
+  .lp-hero > .lp-wrap > p {
+    margin: 0 auto 28px; max-width: 640px;
+    font-size: 16px; line-height: 1.6; color: var(--text-muted);
+  }
+  .lp-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border-radius: var(--r-pill);
+    background: var(--status-info-bg); border: 1px solid var(--status-info-border);
+    color: var(--status-info-text); font-size: 12px; font-weight: 600;
+  }
+  .lp-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--color-secondary); box-shadow: 0 0 8px var(--color-secondary);
+    flex: none;
+  }
+  .lp-cta-row {
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .lp-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 18px; border-radius: var(--r-btn);
+    background: var(--bg-surface-raised); border: 1px solid var(--border-strong);
+    color: var(--text-primary); font-family: var(--font-sans); font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  .lp-btn:hover { background: var(--bg-surface); border-color: var(--text-dim); }
+  .lp-btn.primary {
+    background: var(--color-primary); border-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .lp-btn.primary:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
+  .lp-btn.sm { padding: 7px 12px; font-size: 12.5px; }
+  .lp-meta {
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  }
+  .lp-chip {
+    display: inline-flex; align-items: center;
+    padding: 4px 10px; border-radius: var(--r-chip);
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  }
+
+  /* Screenshot frames, gallery & demo box */
+  .lp-shot-frame {
+    border-radius: var(--r-card); overflow: hidden;
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+  .lp-shot-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; background: var(--bg-topbar);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12px; color: var(--text-dim);
+  }
+  .lp-shot-dots { display: inline-flex; align-items: center; gap: 6px; }
+  .lp-shot-dots i {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--border-strong);
+  }
+  .lp-shot-media {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: var(--bg-input); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lp-shot-media.is-card { aspect-ratio: 16 / 10; }
+  .lp-shot-media img {
+    position: absolute; inset: 0; z-index: 2;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    opacity: 0; transition: opacity 0.2s ease; pointer-events: none;
+  }
+  .lp-shot-media img.is-loaded { opacity: 1; }
+  .lp-shot-ph {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%; padding: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; text-align: center; color: var(--text-muted);
+    background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-input) 100%);
+  }
+  .lp-shot-ph[hidden] { display: none !important; }
+  .lp-shot-ph-ic {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--bg-surface-raised); border: 1px solid var(--border-subtle);
+    color: var(--color-secondary);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 4px;
+  }
+  .lp-shot-ph b { font-size: 13.5px; color: var(--text-primary); }
+  .lp-shot-ph code {
+    padding: 3px 8px; border-radius: var(--r-chip);
+    background: var(--bg-surface-raised); border: 1px solid var(--border-subtle);
+    color: var(--color-secondary); font-family: var(--font-mono); font-size: 11px;
+  }
+  .lp-shot-cap { padding: 16px 18px; border-top: 1px solid var(--border-subtle); }
+  .lp-shot-cap h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--text-primary); }
+  .lp-shot-cap p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+  .lp-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .lp-demo-box {
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center;
+    padding: 20px; border-radius: var(--r-card);
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card);
+  }
+  .lp-demo-box .lp-shot-media { border-radius: 10px; border: 1px solid var(--border-subtle); }
+  .lp-demo-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .lp-demo-copy h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .lp-demo-copy p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+  /* Real FlightVoice 3-scene airside apron animation (parked aircraft, floodlights, rolling van & baggage tug) */
+  .lp-hero-bg {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  }
+  .lp-apron-band {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 220px;
+    background: linear-gradient(180deg, rgba(16, 24, 38, 0.0) 0%, rgba(16, 24, 38, 0.45) 55%, rgba(12, 16, 22, 0.85) 100%);
+    pointer-events: none;
+  }
+  .lp-hero-bg .scene-airside-sketch {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: -10px; width: 100%; max-width: 1440px; min-width: 960px; height: auto;
+    opacity: 0.72;
+    mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+  .airside-beacon { animation: lpBeaconPulse 2.4s ease-in-out infinite; }
+  .airside-beacon-delay { animation: lpBeaconPulse 2.4s ease-in-out 1.2s infinite; }
+  .airside-strobe { animation: lpStrobeBlink 1.6s ease-in-out infinite; }
+  .airside-baggage-inner { animation: lpApronRoll 34s linear infinite; }
+  .airside-van-inner { animation: lpApronVanRoll 26s linear infinite; }
+  @keyframes lpBeaconPulse { 0%, 100% { opacity: 0.22; } 50% { opacity: 1; } }
+  @keyframes lpStrobeBlink { 0%, 72%, 100% { opacity: 0.15; } 78% { opacity: 1; } 84% { opacity: 0.2; } }
+  @keyframes lpApronRoll {
+    0%   { transform: translateX(-140px); opacity: 0; }
+    8%   { opacity: 0.9; }
+    92%  { opacity: 0.9; }
+    100% { transform: translateX(1340px); opacity: 0; }
+  }
+  @keyframes lpApronVanRoll {
+    0%   { transform: translateX(1280px); opacity: 0; }
+    8%   { opacity: 0.85; }
+    92%  { opacity: 0.85; }
+    100% { transform: translateX(-140px); opacity: 0; }
+  }
+  [data-theme="light"] .lp-hero-bg .scene-airside-sketch { opacity: 0.25; }
+  @media (prefers-reduced-motion: reduce) {
+    .airside-beacon, .airside-beacon-delay, .airside-strobe, .airside-baggage-inner, .airside-van-inner { animation: none; }
+  }
+
+  /* Preview strip */
+  .lp-sec { padding: 48px 0; }
+  .lp-sec-head { text-align: center; margin-bottom: 30px; }
+  .lp-sec-head h2 { margin: 0 0 8px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .lp-sec-head p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+  /* Feature grid */
+  .lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lp-card {
+    padding: 20px; border-radius: var(--r-card);
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px;
+  }
+  .lp-ic {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--bg-surface-raised); border: 1px solid var(--border-subtle);
+    display: flex; align-items: center; justify-content: center; color: var(--color-secondary);
+  }
+  .lp-card h3 { margin: 0; font-size: 15px; font-weight: 700; }
+  .lp-card p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
+  /* 3-step install */
+  .lp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lp-step {
+    padding: 20px; border-radius: var(--r-card);
+    background: var(--bg-input); border: 1px solid var(--border-subtle);
+  }
+  .lp-step-num {
+    width: 26px; height: 26px; border-radius: 50%; margin-bottom: 12px;
+    background: var(--color-primary-subtle); border: 1px solid var(--color-primary-border);
+    color: var(--color-primary); font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lp-step h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+  .lp-step p { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* FAQ */
+  .lp-faq { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .lp-faq details {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: var(--r-card); padding: 14px 18px;
+  }
+  .lp-faq summary {
+    cursor: pointer; font-size: 14px; font-weight: 700; color: var(--text-primary);
+    list-style: none; display: flex; align-items: center; justify-content: space-between;
+  }
+  .lp-faq summary::after { content: "+"; font-family: var(--font-mono); color: var(--text-dim); font-size: 16px; }
+  .lp-faq details[open] summary::after { content: "−"; color: var(--color-primary); }
+  .lp-faq details p { margin: 10px 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+
+  .lp-nav [data-tip]::after {
+    bottom: auto;
+    top: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    transform: translateY(-3px);
+  }
+  .lp-nav [data-tip]:hover::after,
+  .lp-nav [data-tip]:focus-visible::after {
+    transform: translateY(0);
+  }
+  .lp-foot {
+    margin-top: 56px; padding: 24px 0;
+    background: var(--bg-footer); border-top: 1px solid var(--border-subtle);
+    font-size: 12.5px; color: var(--text-dim);
+  }
+  .lp-foot-in {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  [data-theme="light"] .fv-logo-stand { fill: #1e293b; }
+  [data-theme="light"] .fv-logo-grille { fill: #f8fafc; }
+
+  @media (max-width: 820px) {
+    .lp-grid, .lp-steps, .lp-gallery, .lp-demo-box { grid-template-columns: 1fr; }
+    .lp-hero { padding: 48px 0 36px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="lp-nav">
+    <div class="lp-nav-in">
+      <a class="lp-brand" href="#">
+        <svg class="fv-logo-svg" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M173 178.552C173 178.552 179.277 168.41 180.499 157.349C181.726 146.288 179.702 131.034 216.601 112.928C253.501 94.8223 290.389 80.0017 311.315 43C311.315 43 331.664 84.3349 279.249 121.524L320 106.721C320 106.721 318.668 148.278 270.791 162.461C270.791 162.461 296.626 165.541 308.522 161.401C308.522 161.401 300.378 195.756 256.119 195.896C256.119 195.896 268.272 203.415 286.387 205.271C286.387 205.271 270.267 227.341 239.097 221.55C239.097 221.55 246.183 233.536 256.573 235.369C256.573 235.369 239.877 252.655 206.665 235.194C206.665 235.194 195.234 192.096 173 178.558V178.552Z" fill="#0078CA"/>
+<path d="M186.496 191.352C186.496 191.352 198.44 207.385 198.882 213.803C198.882 213.803 214.455 219.284 226.567 216.022C226.567 216.022 212.64 204.369 209.039 196.078C209.039 196.078 225.88 198.391 238.341 190.931C238.341 190.931 220.487 183.108 215.863 175.437C215.863 175.437 234.228 172.778 246.293 160.997C246.293 160.997 227.573 160.821 220.36 157.243C220.36 157.243 240.779 146.914 247.789 134.494C247.789 134.494 223.722 141.164 214.763 146.001C214.763 146.001 203.547 149.391 199.603 165.781C199.603 165.781 190.737 187.962 186.502 191.347L186.496 191.352Z" fill="#115C8F"/>
+<path d="M147 178.552C147 178.552 140.723 168.41 139.501 157.349C138.274 146.288 140.298 131.034 103.399 112.928C66.4987 94.8223 29.6106 80.0017 8.68539 43C8.68539 43 -11.6639 84.3349 40.7509 121.524L0 106.721C0 106.721 1.33217 148.278 49.2094 162.461C49.2094 162.461 23.3743 165.541 11.4777 161.401C11.4777 161.401 19.6221 195.756 63.8809 195.896C63.8809 195.896 51.7283 203.415 33.613 205.271C33.613 205.271 49.733 227.341 80.9027 221.55C80.9027 221.55 73.817 233.536 63.4271 235.369C63.4271 235.369 80.1231 252.655 113.335 235.194C113.335 235.194 124.766 192.096 147 178.558V178.552Z" fill="#0078CA"/>
+<path d="M133.504 191.352C133.504 191.352 121.56 207.385 121.118 213.803C121.118 213.803 105.545 219.284 93.4333 216.022C93.4333 216.022 107.36 204.369 110.961 196.078C110.961 196.078 94.1198 198.391 81.6589 190.931C81.6589 190.931 99.5125 183.108 104.137 175.437C104.137 175.437 85.7718 172.778 73.7065 160.997C73.7065 160.997 92.4269 160.821 99.6405 157.243C99.6405 157.243 79.2214 146.914 72.2114 134.494C72.2114 134.494 96.278 141.164 105.237 146.001C105.237 146.001 116.453 149.391 120.397 165.781C120.397 165.781 129.263 187.962 133.498 191.347L133.504 191.352Z" fill="#115C8F"/>
+<path d="M99 173V182.209C99 213.574 124.744 239 156.5 239C188.256 239 214 213.574 214 182.209V173" stroke-width="16" stroke-linecap="round" stroke="#F1F5F9"/>
+<path d="M157 239V274" stroke-width="16" stroke-linecap="round" stroke="#F1F5F9"/>
+<path d="M114 278H199" stroke-width="16" stroke-linecap="round" stroke="#F1F5F9"/>
+<path d="M194 119.395C194 98.7425 177.211 82 156.5 82C135.789 82 119 98.7425 119 119.395V178.605C119 199.258 135.789 216 156.5 216C177.211 216 194 199.258 194 178.605V119.395Z" fill="#FACC15"/>
+<path d="M145 115H195M145 132.5H195M145 150H195" stroke-width="10" stroke-linecap="round" stroke="#10141C"/>
+</svg>
+        <span class="lp-brand-name">FlightVoice <span>Ultimate</span></span>
+      </a>
+      <div class="lp-nav-links">
+        <a class="lp-nav-link" href="#screenshots">Screenshots</a>
+        <a class="lp-nav-link" href="#features">Features</a>
+        <a class="lp-nav-link" href="#install">Install</a>
+        <a class="lp-nav-link" href="#faq">FAQ</a>
+        <a class="lp-nav-link" href="https://ko-fi.com/flysidhiqe" target="_blank" rel="noopener noreferrer" data-tip="Optional tip on Ko-fi to support development" style="display:inline-flex;align-items:center;gap:6px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--status-danger-text);"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Support
+        </a>
+        <button type="button" class="lp-btn sm" id="theme-btn" data-tip="Toggle dark / light theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          Theme
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lp-hero">
+    <!-- Subtle animated airport horizon & gliding flight path -->
+    <div class="lp-hero-bg" aria-hidden="true">
+      <div class="lp-apron-band"></div>
+      <svg class="scene-airside-sketch" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ov-apron-glow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(56,189,248,0.08)"/>
+                    <stop offset="100%" stop-color="rgba(4,9,18,0.75)"/>
+                </linearGradient>
+                <linearGradient id="ov-mast-cone" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(186,230,253,0.16)"/>
+                    <stop offset="100%" stop-color="rgba(186,230,253,0)"/>
+                </linearGradient>
+                <linearGradient id="ov-headlight-l" x1="1" y1="0" x2="0" y2="0">
+                    <stop offset="0%" stop-color="rgba(254,249,195,0.45)"/>
+                    <stop offset="100%" stop-color="rgba(254,249,195,0)"/>
+                </linearGradient>
+                <radialGradient id="ov-mast-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="rgba(186,230,253,0.42)"/>
+                    <stop offset="100%" stop-color="rgba(186,230,253,0)"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Distant control tower centered behind horizon -->
+            <g stroke="rgba(148,197,255,0.28)" stroke-width="1.3">
+                <path d="M589 152 L593 80 L580 68 L584 52 L616 52 L620 68 L607 80 L611 152"/>
+                <line x1="582" y1="60" x2="618" y2="60"/>
+                <line x1="600" y1="52" x2="600" y2="38"/>
+            </g>
+            <circle class="airside-beacon" cx="600" cy="36" r="3" fill="#fb7185"/>
+
+            <!-- Distant terminal horizon roofline + warm glowing terminal windows -->
+            <path d="M0 152 H120 L142 132 H340 L362 152 H838 L860 132 H1058 L1080 152 H1200" stroke="rgba(148,197,255,0.18)" stroke-width="1.2"/>
+            <line x1="148" y1="142" x2="334" y2="142" stroke="rgba(253,230,138,0.28)" stroke-width="2.5" stroke-dasharray="6 7"/>
+            <line x1="866" y1="142" x2="1052" y2="142" stroke="rgba(253,230,138,0.28)" stroke-width="2.5" stroke-dasharray="6 7"/>
+
+            <!-- 3rd full-size front-view parked jet on the SAME front row (center gate) -->
+            <g transform="translate(600, 168)">
+                <path d="M-3.5 -46 L3.5 -46 L7 -15 L-7 -15 Z" fill="rgba(30,58,108,0.9)" stroke="rgba(125,211,252,0.52)" stroke-width="1.1"/>
+                <path d="M-38 -13 L38 -13 L31 -7 L-31 -7 Z" fill="rgba(30,58,108,0.78)" stroke="rgba(125,211,252,0.35)" stroke-width="1"/>
+                <path d="M-16 0 L-120 -11 L-124 -6 L-14 10 Z" fill="rgba(22,44,82,0.92)" stroke="rgba(148,197,255,0.5)" stroke-width="1.2"/>
+                <path d="M16 0 L120 -11 L124 -6 L14 10 Z" fill="rgba(22,44,82,0.92)" stroke="rgba(148,197,255,0.5)" stroke-width="1.2"/>
+                <path d="M-120 -11 L-127 -22 L-123 -6 Z" fill="rgba(72,172,228,0.68)"/>
+                <path d="M120 -11 L127 -22 L123 -6 Z" fill="rgba(72,172,228,0.68)"/>
+                <circle cx="-40" cy="12" r="9.5" fill="rgba(10,18,34,0.96)" stroke="rgba(148,197,255,0.6)" stroke-width="1.3"/>
+                <circle cx="-40" cy="12" r="5.5" fill="rgba(30,41,59,0.95)" stroke="rgba(125,211,252,0.35)" stroke-width="0.9"/>
+                <circle cx="40" cy="12" r="9.5" fill="rgba(10,18,34,0.96)" stroke="rgba(148,197,255,0.6)" stroke-width="1.3"/>
+                <circle cx="40" cy="12" r="5.5" fill="rgba(30,41,59,0.95)" stroke="rgba(125,211,252,0.35)" stroke-width="0.9"/>
+                <line x1="0" y1="16" x2="0" y2="32" stroke="rgba(148,197,255,0.48)" stroke-width="1.5"/>
+                <circle cx="-3" cy="33" r="2.4" fill="rgba(203,213,225,0.72)"/>
+                <circle cx="3" cy="33" r="2.4" fill="rgba(203,213,225,0.72)"/>
+                <line x1="-25" y1="13" x2="-25" y2="32" stroke="rgba(148,197,255,0.42)" stroke-width="1.5"/>
+                <circle cx="-25" cy="33" r="2.8" fill="rgba(203,213,225,0.68)"/>
+                <line x1="25" y1="13" x2="25" y2="32" stroke="rgba(148,197,255,0.42)" stroke-width="1.5"/>
+                <circle cx="25" cy="33" r="2.8" fill="rgba(203,213,225,0.68)"/>
+                <ellipse cx="0" cy="0" rx="17" ry="18" fill="rgba(15,27,48,0.96)" stroke="rgba(148,197,255,0.64)" stroke-width="1.4"/>
+                <path d="M-10 -7 Q0 -11 10 -7 L9 -2 Q0 -4 -9 -2 Z" fill="rgba(125,211,252,0.75)"/>
+                <circle cx="0" cy="24" r="2" fill="#fef9c3"/>
+                <circle class="airside-beacon-delay" cx="-123" cy="-8" r="2.4" fill="#fb7185"/>
+                <circle class="airside-beacon-delay" cx="123" cy="-8" r="2.4" fill="#34d399"/>
+                <circle class="airside-strobe" cx="0" cy="-20" r="2.2" fill="#fb7185"/>
+            </g>
+
+            <!-- Green taxiway centerline lights (seamless full-width apron band provided by CSS) -->
+            <g opacity="0.72">
+                <circle class="airside-beacon" cx="120" cy="232" r="1.8" fill="#34d399"/>
+                <circle class="airside-beacon-delay" cx="280" cy="232" r="1.8" fill="#34d399"/>
+                <circle class="airside-beacon" cx="440" cy="232" r="1.8" fill="#34d399"/>
+                <circle class="airside-beacon-delay" cx="600" cy="232" r="1.8" fill="#34d399"/>
+                <circle class="airside-beacon" cx="760" cy="232" r="1.8" fill="#34d399"/>
+                <circle class="airside-beacon-delay" cx="920" cy="232" r="1.8" fill="#34d399"/>
+                <circle class="airside-beacon" cx="1080" cy="232" r="1.8" fill="#34d399"/>
+            </g>
+            <!-- Gate lead-in lines -->
+            <line x1="185" y1="152" x2="158" y2="232" stroke="rgba(251,191,36,0.22)" stroke-width="1.2"/>
+            <line x1="1015" y1="152" x2="1042" y2="232" stroke="rgba(251,191,36,0.22)" stroke-width="1.2"/>
+
+            <!-- Apron floodlight mast row (clean slim poles + soft round bulbs across full width) -->
+            <g opacity="0.88">
+                <line x1="48" y1="154" x2="48" y2="106" stroke="rgba(148,197,255,0.22)" stroke-width="1.1"/>
+                <circle cx="48" cy="106" r="15" fill="url(#ov-mast-halo)"/>
+                <circle cx="48" cy="106" r="2" fill="#e0f2fe"/>
+
+                <line x1="312" y1="154" x2="312" y2="100" stroke="rgba(148,197,255,0.22)" stroke-width="1.1"/>
+                <circle cx="312" cy="100" r="17" fill="url(#ov-mast-halo)"/>
+                <circle cx="312" cy="100" r="2.1" fill="#e0f2fe"/>
+
+                <line x1="392" y1="154" x2="392" y2="90" stroke="rgba(148,197,255,0.24)" stroke-width="1.2"/>
+                <circle cx="392" cy="90" r="20" fill="url(#ov-mast-halo)"/>
+                <circle cx="392" cy="90" r="2.2" fill="#e0f2fe"/>
+
+                <line x1="808" y1="154" x2="808" y2="90" stroke="rgba(148,197,255,0.24)" stroke-width="1.2"/>
+                <circle cx="808" cy="90" r="20" fill="url(#ov-mast-halo)"/>
+                <circle cx="808" cy="90" r="2.2" fill="#e0f2fe"/>
+
+                <line x1="888" y1="154" x2="888" y2="100" stroke="rgba(148,197,255,0.22)" stroke-width="1.1"/>
+                <circle cx="888" cy="100" r="17" fill="url(#ov-mast-halo)"/>
+                <circle cx="888" cy="100" r="2.1" fill="#e0f2fe"/>
+
+                <line x1="1152" y1="154" x2="1152" y2="106" stroke="rgba(148,197,255,0.22)" stroke-width="1.1"/>
+                <circle cx="1152" cy="106" r="15" fill="url(#ov-mast-halo)"/>
+                <circle cx="1152" cy="106" r="2" fill="#e0f2fe"/>
+            </g>
+
+            <!-- GATE 1 (LEFT) — Front / Nose-On Airliner View (wide left to clear route pill) -->
+            <g transform="translate(185, 168)">
+                <path d="M-3.5 -46 L3.5 -46 L7 -15 L-7 -15 Z" fill="rgba(30,58,108,0.9)" stroke="rgba(125,211,252,0.52)" stroke-width="1.1"/>
+                <path d="M-38 -13 L38 -13 L31 -7 L-31 -7 Z" fill="rgba(30,58,108,0.78)" stroke="rgba(125,211,252,0.35)" stroke-width="1"/>
+                <path d="M-16 0 L-120 -11 L-124 -6 L-14 10 Z" fill="rgba(22,44,82,0.92)" stroke="rgba(148,197,255,0.5)" stroke-width="1.2"/>
+                <path d="M16 0 L120 -11 L124 -6 L14 10 Z" fill="rgba(22,44,82,0.92)" stroke="rgba(148,197,255,0.5)" stroke-width="1.2"/>
+                <path d="M-120 -11 L-127 -22 L-123 -6 Z" fill="rgba(72,172,228,0.68)"/>
+                <path d="M120 -11 L127 -22 L123 -6 Z" fill="rgba(72,172,228,0.68)"/>
+                <circle cx="-40" cy="12" r="9.5" fill="rgba(10,18,34,0.96)" stroke="rgba(148,197,255,0.6)" stroke-width="1.3"/>
+                <circle cx="-40" cy="12" r="5.5" fill="rgba(30,41,59,0.95)" stroke="rgba(125,211,252,0.35)" stroke-width="0.9"/>
+                <circle cx="40" cy="12" r="9.5" fill="rgba(10,18,34,0.96)" stroke="rgba(148,197,255,0.6)" stroke-width="1.3"/>
+                <circle cx="40" cy="12" r="5.5" fill="rgba(30,41,59,0.95)" stroke="rgba(125,211,252,0.35)" stroke-width="0.9"/>
+                <line x1="0" y1="16" x2="0" y2="32" stroke="rgba(148,197,255,0.48)" stroke-width="1.5"/>
+                <circle cx="-3" cy="33" r="2.4" fill="rgba(203,213,225,0.72)"/>
+                <circle cx="3" cy="33" r="2.4" fill="rgba(203,213,225,0.72)"/>
+                <line x1="-25" y1="13" x2="-25" y2="32" stroke="rgba(148,197,255,0.42)" stroke-width="1.5"/>
+                <circle cx="-25" cy="33" r="2.8" fill="rgba(203,213,225,0.68)"/>
+                <line x1="25" y1="13" x2="25" y2="32" stroke="rgba(148,197,255,0.42)" stroke-width="1.5"/>
+                <circle cx="25" cy="33" r="2.8" fill="rgba(203,213,225,0.68)"/>
+                <ellipse cx="0" cy="0" rx="17" ry="18" fill="rgba(15,27,48,0.96)" stroke="rgba(148,197,255,0.64)" stroke-width="1.4"/>
+                <path d="M-10 -7 Q0 -11 10 -7 L9 -2 Q0 -4 -9 -2 Z" fill="rgba(125,211,252,0.75)"/>
+                <circle cx="0" cy="24" r="2" fill="#fef9c3"/>
+                <circle class="airside-beacon" cx="-123" cy="-8" r="2.4" fill="#fb7185"/>
+                <circle class="airside-beacon" cx="123" cy="-8" r="2.4" fill="#34d399"/>
+                <circle class="airside-strobe" cx="0" cy="-20" r="2.2" fill="#fb7185"/>
+                <!-- Upgraded Pushback Tug (wheels, cab window, towbar, beacon) -->
+                <g class="airside-ground-veh" transform="translate(-18, 35)">
+                    <line x1="18" y1="0" x2="18" y2="-4" stroke="rgba(203,213,225,0.55)" stroke-width="1.4"/>
+                    <rect x="0" y="1" width="36" height="9" rx="2.5" fill="rgba(30,41,59,0.96)" stroke="rgba(251,191,36,0.72)" stroke-width="1.1"/>
+                    <rect x="9" y="-4" width="18" height="6" rx="1.2" fill="rgba(51,65,85,0.95)" stroke="rgba(251,191,36,0.5)" stroke-width="0.8"/>
+                    <line x1="12" y1="-1" x2="24" y2="-1" stroke="rgba(125,211,252,0.7)" stroke-width="1.5"/>
+                    <circle cx="7" cy="11" r="2.8" fill="rgba(15,23,42,0.98)" stroke="rgba(203,213,225,0.6)" stroke-width="1"/>
+                    <circle cx="29" cy="11" r="2.8" fill="rgba(15,23,42,0.98)" stroke="rgba(203,213,225,0.6)" stroke-width="1"/>
+                    <circle class="airside-beacon-delay airside-veh-beacon" cx="18" cy="-6" r="2" fill="#fbbf24"/>
+                </g>
+                <!-- Catering truck -->
+                <g class="airside-ground-veh" transform="translate(64, 14)">
+                    <rect x="0" y="0" width="20" height="17" rx="1.5" fill="rgba(30,41,59,0.92)" stroke="rgba(251,191,36,0.55)" stroke-width="1.1"/>
+                    <circle cx="4.5" cy="19" r="2.2" fill="rgba(148,197,255,0.55)"/>
+                    <circle cx="15.5" cy="19" r="2.2" fill="rgba(148,197,255,0.55)"/>
+                    <circle class="airside-beacon airside-veh-beacon" cx="10" cy="-2" r="1.8" fill="#fbbf24"/>
+                </g>
+            </g>
+
+            <!-- GATE 2 (RIGHT) — Front / Nose-On Airliner View (wide right to clear route pill) -->
+            <g transform="translate(1015, 168)">
+                <path d="M-3.5 -46 L3.5 -46 L7 -15 L-7 -15 Z" fill="rgba(30,58,108,0.9)" stroke="rgba(125,211,252,0.52)" stroke-width="1.1"/>
+                <path d="M-38 -13 L38 -13 L31 -7 L-31 -7 Z" fill="rgba(30,58,108,0.78)" stroke="rgba(125,211,252,0.35)" stroke-width="1"/>
+                <path d="M-16 0 L-120 -11 L-124 -6 L-14 10 Z" fill="rgba(22,44,82,0.92)" stroke="rgba(148,197,255,0.5)" stroke-width="1.2"/>
+                <path d="M16 0 L120 -11 L124 -6 L14 10 Z" fill="rgba(22,44,82,0.92)" stroke="rgba(148,197,255,0.5)" stroke-width="1.2"/>
+                <path d="M-120 -11 L-127 -22 L-123 -6 Z" fill="rgba(72,172,228,0.68)"/>
+                <path d="M120 -11 L127 -22 L123 -6 Z" fill="rgba(72,172,228,0.68)"/>
+                <circle cx="-40" cy="12" r="9.5" fill="rgba(10,18,34,0.96)" stroke="rgba(148,197,255,0.6)" stroke-width="1.3"/>
+                <circle cx="-40" cy="12" r="5.5" fill="rgba(30,41,59,0.95)" stroke="rgba(125,211,252,0.35)" stroke-width="0.9"/>
+                <circle cx="40" cy="12" r="9.5" fill="rgba(10,18,34,0.96)" stroke="rgba(148,197,255,0.6)" stroke-width="1.3"/>
+                <circle cx="40" cy="12" r="5.5" fill="rgba(30,41,59,0.95)" stroke="rgba(125,211,252,0.35)" stroke-width="0.9"/>
+                <line x1="0" y1="16" x2="0" y2="32" stroke="rgba(148,197,255,0.48)" stroke-width="1.5"/>
+                <circle cx="-3" cy="33" r="2.4" fill="rgba(203,213,225,0.72)"/>
+                <circle cx="3" cy="33" r="2.4" fill="rgba(203,213,225,0.72)"/>
+                <line x1="-25" y1="13" x2="-25" y2="32" stroke="rgba(148,197,255,0.42)" stroke-width="1.5"/>
+                <circle cx="-25" cy="33" r="2.8" fill="rgba(203,213,225,0.68)"/>
+                <line x1="25" y1="13" x2="25" y2="32" stroke="rgba(148,197,255,0.42)" stroke-width="1.5"/>
+                <circle cx="25" cy="33" r="2.8" fill="rgba(203,213,225,0.68)"/>
+                <ellipse cx="0" cy="0" rx="17" ry="18" fill="rgba(15,27,48,0.96)" stroke="rgba(148,197,255,0.64)" stroke-width="1.4"/>
+                <path d="M-10 -7 Q0 -11 10 -7 L9 -2 Q0 -4 -9 -2 Z" fill="rgba(125,211,252,0.75)"/>
+                <circle cx="0" cy="24" r="2" fill="#fef9c3"/>
+                <circle class="airside-beacon-delay" cx="-123" cy="-8" r="2.4" fill="#fb7185"/>
+                <circle class="airside-beacon-delay" cx="123" cy="-8" r="2.4" fill="#34d399"/>
+                <circle class="airside-strobe" cx="0" cy="-20" r="2.2" fill="#fb7185"/>
+                <!-- Fuel truck under left wing -->
+                <g class="airside-ground-veh" transform="translate(-88, 20)">
+                    <rect x="0" y="0" width="26" height="10" rx="2.5" fill="rgba(30,41,59,0.95)" stroke="rgba(251,191,36,0.62)" stroke-width="1.2"/>
+                    <rect x="26" y="1" width="9" height="9" rx="1.5" fill="rgba(51,65,85,0.95)" stroke="rgba(251,191,36,0.45)" stroke-width="0.9"/>
+                    <circle cx="5.5" cy="12" r="2.2" fill="rgba(148,197,255,0.58)"/>
+                    <circle cx="29.5" cy="12" r="2.2" fill="rgba(148,197,255,0.58)"/>
+                    <circle class="airside-beacon airside-veh-beacon" cx="30" cy="-1" r="1.8" fill="#fbbf24"/>
+                </g>
+            </g>
+
+            <!-- Follow-Me / Ramp Service Van rolling right -> left on mid-apron lane -->
+            <g transform="translate(0, 208)">
+                <g class="airside-van-inner airside-ground-veh">
+                    <polygon points="-2,6 -48,-2 -48,14" fill="url(#ov-headlight-l)"/>
+                    <rect x="0" y="1" width="28" height="10" rx="2.5" fill="rgba(30,41,59,0.95)" stroke="rgba(251,191,36,0.68)" stroke-width="1.1"/>
+                    <rect x="3" y="3" width="8" height="4" rx="0.8" fill="rgba(125,211,252,0.62)"/>
+                    <circle cx="7" cy="12" r="2.2" fill="rgba(203,213,225,0.68)"/>
+                    <circle cx="21" cy="12" r="2.2" fill="rgba(203,213,225,0.68)"/>
+                    <circle class="airside-strobe airside-veh-beacon" cx="14" cy="-1" r="1.8" fill="#fbbf24"/>
+                </g>
+            </g>
+
+            <!-- Baggage Tug & 2 Carts pinned to bottom apron lane (outer <g> locks Y!) -->
+            <g transform="translate(0, 240)">
+                <g class="airside-baggage-inner airside-ground-veh">
+                    <rect x="0" y="2" width="22" height="11" rx="2" fill="rgba(51,65,85,0.9)" stroke="rgba(148,197,255,0.48)" stroke-width="1.1"/>
+                    <rect x="28" y="2" width="22" height="11" rx="2" fill="rgba(51,65,85,0.9)" stroke="rgba(148,197,255,0.48)" stroke-width="1.1"/>
+                    <rect x="56" y="4" width="16" height="9" rx="2" fill="rgba(30,41,59,0.95)" stroke="rgba(251,191,36,0.72)" stroke-width="1.2"/>
+                    <line x1="22" y1="9" x2="28" y2="9" stroke="rgba(148,197,255,0.55)" stroke-width="1.3"/>
+                    <line x1="50" y1="9" x2="56" y2="9" stroke="rgba(148,197,255,0.55)" stroke-width="1.3"/>
+                    <circle cx="5" cy="15" r="2.2" fill="rgba(203,213,225,0.65)"/>
+                    <circle cx="17" cy="15" r="2.2" fill="rgba(203,213,225,0.65)"/>
+                    <circle cx="33" cy="15" r="2.2" fill="rgba(203,213,225,0.65)"/>
+                    <circle cx="45" cy="15" r="2.2" fill="rgba(203,213,225,0.65)"/>
+                    <circle cx="60" cy="15" r="2.2" fill="rgba(203,213,225,0.65)"/>
+                    <circle cx="68" cy="15" r="2.2" fill="rgba(203,213,225,0.65)"/>
+                    <circle class="airside-beacon" cx="64" cy="1" r="2" fill="#fbbf24"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+    <div class="lp-wrap">
+      <div class="lp-badge"><span class="lp-dot"></span>Free for MSFS 2024 &amp; MSFS 2020</div>
+      <h1>Your cockpit &amp; cabin, <span>alive on every flight.</span></h1>
+      <p>Regional crew announcements, 34 authentic Captain &amp; First Officer callouts, SimBrief FMC guides, and optional GSX Pro &amp; BeyondATC support &mdash; in one lightweight Windows app.</p>
+      <div class="lp-cta-row">
+        <a class="lp-btn primary" href="https://github.com/asidhiqe/FlightVoice-Releases/releases/latest" data-tip="Download latest Windows installer from GitHub Releases">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for Windows
+        </a>
+        <a class="lp-btn" href="https://www.youtube.com/@FlySidhiqe" target="_blank" rel="noopener noreferrer" data-tip="Watch real flight demos on @FlySidhiqe">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Watch demos
+        </a>
+      </div>
+      <div class="lp-meta">
+        <span class="lp-chip">v2.0.0</span>
+        <span class="lp-chip">Windows 10 / 11 (64-bit)</span>
+        <span class="lp-chip">~210 MB Installer</span>
+        <span class="lp-chip">No Subscription</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="lp-sec" style="padding-top:36px;padding-bottom:12px;">
+    <div class="lp-wrap">
+      <!-- Hero Dashboard Showcase (auto-loads once docs/screenshots/hero-dashboard.png is added) -->
+      <div class="lp-shot-frame" style="text-align:left;">
+        <div class="lp-shot-bar">
+          <span class="lp-shot-dots"><i></i><i></i><i></i></span>
+          <span>FlightVoice Ultimate &mdash; Live Flight Dashboard</span>
+          <span>Dark / Light</span>
+        </div>
+        <div class="lp-shot-media">
+          <img src="screenshots/hero-dashboard.png" alt="FlightVoice Ultimate active flight dashboard">
+          <div class="lp-shot-ph">
+            <div class="lp-shot-ph-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
+            <b>Hero Screenshot: Home Dashboard (Active Flight)</b>
+            <code>docs/screenshots/hero-dashboard.png</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="screenshots">
+    <div class="lp-wrap">
+      <div class="lp-sec-head">
+        <h2>See FlightVoice in action</h2>
+        <p>Designed to sit cleanly alongside MSFS without cluttering your cockpit.</p>
+      </div>
+      <div class="lp-gallery">
+        <figure class="lp-shot-frame" style="margin:0;">
+          <div class="lp-shot-media is-card">
+            <img src="screenshots/ingame-overlay.png" alt="MSFS cockpit view with FlightVoice telemetry overlay">
+            <div class="lp-shot-ph">
+              <div class="lp-shot-ph-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+              <b>In-Game Cockpit Overlay</b>
+              <code>docs/screenshots/ingame-overlay.png</code>
+            </div>
+          </div>
+          <figcaption class="lp-shot-cap">
+            <h3>Clean In-Game Overlay</h3>
+            <p>Live route, callsign, speed, altitude, and ETA &mdash; zero clutter over your instruments.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lp-shot-frame" style="margin:0;">
+          <div class="lp-shot-media is-card">
+            <img src="screenshots/fmc-runway.png" alt="MCDU/CDU guide and runway margin diagram">
+            <div class="lp-shot-ph">
+              <div class="lp-shot-ph-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M3 10h18M8 15h2M14 15h2"/></svg></div>
+              <b>MCDU / CDU &amp; Runway Margins</b>
+              <code>docs/screenshots/fmc-runway.png</code>
+            </div>
+          </div>
+          <figcaption class="lp-shot-cap">
+            <h3>FMC Guide &amp; Runway Margins</h3>
+            <p>Click-to-copy Airbus &amp; Boeing values paired with angled takeoff and landing margin visuals.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lp-shot-frame" style="margin:0;">
+          <div class="lp-shot-media is-card">
+            <img src="screenshots/regional-voices.png" alt="Regional crew voices library">
+            <div class="lp-shot-ph">
+              <div class="lp-shot-ph-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg></div>
+              <b>Regional Crew Voices</b>
+              <code>docs/screenshots/regional-voices.png</code>
+            </div>
+          </div>
+          <figcaption class="lp-shot-cap">
+            <h3>Regional Accents Automatically</h3>
+            <p>Fly in Norway, India, the Gulf, or the US &mdash; your crew accent matches the airline and route.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="lp-shot-frame" style="margin:0;">
+          <div class="lp-shot-media is-card">
+            <img src="screenshots/setup-wizard.png" alt="FlightVoice 1-minute Setup Wizard">
+            <div class="lp-shot-ph">
+              <div class="lp-shot-ph-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <b>1-Minute Setup Wizard</b>
+              <code>docs/screenshots/setup-wizard.png</code>
+            </div>
+          </div>
+          <figcaption class="lp-shot-cap">
+            <h3>Effortless First-Run Setup</h3>
+            <p>Auto-detects your MSFS Community folder, installs FlightVoice Connector, and links SimBrief.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Audio / Video Demo Callout -->
+      <div class="lp-demo-box" style="margin-top:24px;">
+        <div class="lp-shot-media" style="aspect-ratio:16/9;">
+          <img src="screenshots/video-demo.png" alt="FlightVoice real flight audio demo thumbnail">
+          <div class="lp-shot-ph">
+            <div class="lp-shot-ph-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <b>Real Flight Demo Thumbnail</b>
+            <code>docs/screenshots/video-demo.png</code>
+          </div>
+        </div>
+        <div class="lp-demo-copy">
+          <div class="lp-badge"><span class="lp-dot"></span>Hear the difference</div>
+          <h3>Listen to a full flight</h3>
+          <p>Screenshots only show half the story &mdash; watch a real takeoff-to-touchdown demo with regional cabin announcements and crisp Captain &amp; FO callouts.</p>
+          <a class="lp-btn" href="https://www.youtube.com/@FlySidhiqe" target="_blank" rel="noopener noreferrer" data-tip="Open @FlySidhiqe YouTube channel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="features">
+    <div class="lp-wrap">
+      <div class="lp-sec-head">
+        <h2>Built for serious simmers</h2>
+        <p>Everything runs quietly alongside MSFS with zero setup headaches.</p>
+      </div>
+      <div class="lp-grid">
+        <article class="lp-card">
+          <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+          <h3>Regional Crew Voices</h3>
+          <p>Automatic regional accents matching your airline and route &mdash; Europe, India, Middle East, Americas, Asia, and more.</p>
+        </article>
+        <article class="lp-card">
+          <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></div>
+          <h3>34 Live Cockpit Callouts</h3>
+          <p>Authentic Airbus &amp; Boeing Captain &amp; FO exchanges from line-up, V1, Rotate, Gear Up, and Minimums to rollout. Toggle anytime in Settings.</p>
+        </article>
+        <article class="lp-card">
+          <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M3 10h18M8 15h2M14 15h2"/></svg></div>
+          <h3>SimBrief &amp; FMC Companion</h3>
+          <p>Load any SimBrief flight plan by username or Pilot ID and get a clean MCDU / CDU guide plus takeoff &amp; landing runway margin visuals.</p>
+        </article>
+        <article class="lp-card">
+          <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <h3>FlightVoice Connector</h3>
+          <p>Tiny 36 KB Community addon auto-installed for you &mdash; reads seatbelt signs, doors, and lights from iFly, Fenix, and PMDG.</p>
+        </article>
+        <article class="lp-card">
+          <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+          <h3>GSX Pro &amp; BeyondATC Optional</h3>
+          <p>Sync boarding, fueling, pushback, and ATC clearances if you own them &mdash; or fly seamlessly without either addon.</p>
+        </article>
+        <article class="lp-card">
+          <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+          <h3>Camera-Aware Audio</h3>
+          <p>Voices adjust smoothly between cockpit, cabin, and exterior views while staying crisp and clearly audible above engine sound.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="install">
+    <div class="lp-wrap">
+      <div class="lp-sec-head">
+        <h2>Ready to fly in 3 steps</h2>
+        <p>No admin prompt required. Your settings stay safe across updates.</p>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step">
+          <div class="lp-step-num">1</div>
+          <h3>Download the installer</h3>
+          <p>Grab the latest <code>FlightVoice-Ultimate-Setup.exe</code> from GitHub Releases.</p>
+        </div>
+        <div class="lp-step">
+          <div class="lp-step-num">2</div>
+          <h3>Run Setup (close MSFS first)</h3>
+          <p>Installs per-user and auto-copies <strong>FlightVoice Connector</strong> straight into your Community folder.</p>
+        </div>
+        <div class="lp-step">
+          <div class="lp-step-num">3</div>
+          <h3>Add SimBrief &amp; fly</h3>
+          <p>Enter your SimBrief username or Pilot ID in the 1-minute welcome wizard and launch your flight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="faq">
+    <div class="lp-wrap">
+      <div class="lp-sec-head">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="lp-faq">
+        <details>
+          <summary>Is FlightVoice Ultimate completely free?</summary>
+          <p>Yes &mdash; 100% freeware with no subscription or paywall. If you enjoy flying with it and want to support ongoing updates, you can leave an optional tip on <a href="https://ko-fi.com/flysidhiqe" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary);text-decoration:underline;">Ko-fi</a>.</p>
+        </details>
+        <details>
+          <summary>Why does Windows SmartScreen warn when I run the installer?</summary>
+          <p>Because it is a free indie app without a paid EV code-signing certificate, Windows SmartScreen warns on new releases. Click <strong>More info &rarr; Run anyway</strong> to continue.</p>
+        </details>
+        <details>
+          <summary>Do I need GSX Pro or BeyondATC?</summary>
+          <p>No. Both are completely optional extras. All core announcements and cockpit callouts work standalone with MSFS 2024 and MSFS 2020.</p>
+        </details>
+        <details>
+          <summary>Can I turn off cockpit callouts if I use another callout tool?</summary>
+          <p>Yes &mdash; open <strong>Settings &rarr; General &rarr; Cockpit callouts</strong> and toggle them off anytime.</p>
+        </details>
+        <details>
+          <summary>Is custom voice cloning included?</summary>
+          <p>Included regional crew voices work immediately with no extra download. Custom voice cloning will arrive as an optional add-on pack in a future update.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="lp-foot">
+    <div class="lp-foot-in">
+      <span>FlightVoice Ultimate &middot; Built by <strong>Fly Sidhiqe</strong></span>
+      <a href="https://ko-fi.com/flysidhiqe" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);" data-tip="Optional tip on Ko-fi — always free to use">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--status-danger-text);"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        Support development (optional)
+      </a>
+      <span>MSFS 2024 &amp; 2020 Community Freeware</span>
+    </div>
+  </footer>
+
+<script>
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const h = document.documentElement;
+  h.dataset.theme = h.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+document.querySelectorAll('.lp-shot-media img').forEach((img) => {
+  const reveal = () => {
+    img.classList.add('is-loaded');
+    const ph = img.nextElementSibling;
+    if (ph && ph.classList.contains('lp-shot-ph')) ph.hidden = true;
+  };
+  if (img.complete && img.naturalWidth > 0) reveal();
+  else img.addEventListener('load', reveal, { once: true });
+});
+</script>
+</body>
+</html>
