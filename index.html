@@ -9,7 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
-<meta name="description" content="Bring your Microsoft Flight Simulator cockpit and cabin to life with regional crew announcements, 34 live Captain &amp; FO callouts, SimBrief FMC guides, and GSX integration. Free for Windows.">
+<meta name="description" content="Bring your Microsoft Flight Simulator cockpit and cabin to life with regional crew announcements, 34 live Captain &amp; FO callouts, SimBrief FMC guides, and GSX integration. Free for Windows PC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://asidhiqe.github.io/FlightVoice-Releases/">
+<meta property="og:title" content="FlightVoice Ultimate — Free AI Crew &amp; Callouts for MSFS 2024 &amp; 2020">
+<meta property="og:description" content="Regional crew announcements, 34 live Captain &amp; FO callouts, and SimBrief FMC guides — your flights sound like a real airline. Free for Windows PC, zero subscriptions.">
+<meta property="og:image" content="https://asidhiqe.github.io/FlightVoice-Releases/screenshots/hero-dashboard.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FlightVoice Ultimate — Free AI Crew &amp; Callouts for MSFS">
+<meta name="twitter:description" content="Regional crew announcements, 34 live Captain &amp; FO callouts, and SimBrief FMC guides. Free for Windows PC.">
+<meta name="twitter:image" content="https://asidhiqe.github.io/FlightVoice-Releases/screenshots/hero-dashboard.png">
 <style id="fv-ssot-bundle">
 /* =====================================================================
    FLIGHTVOICE ULTIMATE — CANONICAL DESIGN TOKENS (Single Source of Truth)
@@ -1089,14 +1098,21 @@ body:has(#flight_log.active) #btn-start-server {
   .lp-voice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .lp-voice-card {
     position: relative; display: flex; align-items: center; gap: 12px;
-    padding: 14px 15px; border-radius: var(--r-card); overflow: hidden;
+    padding: 14px 15px; border-radius: var(--r-card);
     background: var(--bg-surface); border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-card); transition: border-color 0.15s ease, background 0.15s ease;
   }
-  .lp-voice-card:hover { border-color: var(--border-strong); }
+  .lp-voice-card:hover { border-color: var(--border-strong); z-index: 5; }
   .lp-voice-card.is-playing {
     border-color: var(--color-secondary-border);
     background: linear-gradient(180deg, var(--bg-surface-raised) 0%, var(--bg-surface) 100%);
+  }
+  .lp-voice-play[data-tip]::after {
+    left: 0; transform: translateY(3px);
+  }
+  .lp-voice-play[data-tip]:hover::after,
+  .lp-voice-play[data-tip]:focus-visible::after {
+    transform: translateY(0);
   }
   .lp-voice-play {
     appearance: none; flex: none; width: 38px; height: 38px; border-radius: 50%;
@@ -1124,7 +1140,8 @@ body:has(#flight_log.active) #btn-start-server {
   }
   .lp-voice-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lp-voice-prog {
-    position: absolute; left: 0; bottom: 0; height: 2px; width: 0%;
+    position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px;
+    width: 0%; max-width: calc(100% - 20px); border-radius: 2px;
     background: var(--color-secondary); transition: width 0.08s linear;
   }
   /* Real FlightVoice 3-scene airside apron animation (parked aircraft, floodlights, rolling van & baggage tug) */
@@ -1271,6 +1288,7 @@ body:has(#flight_log.active) #btn-start-server {
         <span class="lp-brand-name">FlightVoice <span>Ultimate</span></span>
       </a>
       <div class="lp-nav-links">
+        <a class="lp-nav-link" href="#voices">Voices</a>
         <a class="lp-nav-link" href="#screenshots">Screenshots</a>
         <a class="lp-nav-link" href="#features">Features</a>
         <a class="lp-nav-link" href="#install">Install</a>
@@ -1507,7 +1525,7 @@ body:has(#flight_log.active) #btn-start-server {
       <h1>Your cockpit &amp; cabin, <span>alive on every flight.</span></h1>
       <p>Regional crew announcements, 34 live Captain &amp; FO callouts, and SimBrief FMC guides &mdash; your flights sound like a real airline. Free, zero subscriptions.</p>
       <div class="lp-cta-row">
-        <a class="lp-btn primary" href="https://github.com/asidhiqe/FlightVoice-Releases/releases/latest" data-tip="Download latest Windows installer from GitHub Releases">
+        <a class="lp-btn primary" href="https://github.com/asidhiqe/FlightVoice-Releases/releases/latest" target="_blank" rel="noopener noreferrer" data-tip="Open latest Windows installer release on GitHub (new tab)">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download for Windows
         </a>
@@ -1518,7 +1536,7 @@ body:has(#flight_log.active) #btn-start-server {
       </div>
       <div class="lp-meta">
         <span class="lp-chip">v2.0.0</span>
-        <span class="lp-chip">Windows 10 / 11 (64-bit)</span>
+        <span class="lp-chip">Windows 10 / 11 PC (64-bit)</span>
         <span class="lp-chip">~210 MB Installer</span>
         <span class="lp-chip">No Subscription</span>
       </div>
@@ -1582,7 +1600,7 @@ body:has(#flight_log.active) #btn-start-server {
       <div class="lp-voices" id="voices">
         <div class="lp-voices-head">
           <h3>Hear our regional crews</h3>
-          <span>Click play to sample 6 included accents &mdash; real audio from FlightVoice</span>
+          <span>Click play to sample 6 included accents &middot; ~8s each</span>
         </div>
         <div class="lp-voice-grid">
           <div class="lp-voice-card" data-audio="audio/india-sidhiqe.mp3">
@@ -1748,7 +1766,7 @@ body:has(#flight_log.active) #btn-start-server {
         <article class="lp-card">
           <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
           <h3>FlightVoice Connector</h3>
-          <p>Tiny 36 KB Community addon auto-installed for you &mdash; reads switches, doors, and lights from Fenix, PMDG, iFly, FlyByWire, and Headwind with zero FPS impact.</p>
+          <p>Tiny 36 KB Community addon auto-installed for you. Tested with Fenix A320, PMDG 737, and iFly 737 MAX &mdash; zero FPS impact.</p>
         </article>
         <article class="lp-card">
           <div class="lp-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
@@ -1814,7 +1832,11 @@ body:has(#flight_log.active) #btn-start-server {
         </details>
         <details>
           <summary>Which aircraft are supported?</summary>
-          <p>Works with popular airliners including <strong>Fenix A320</strong>, <strong>PMDG 737</strong>, <strong>iFly 737 MAX</strong>, <strong>FlyByWire A32NX</strong>, <strong>Headwind A339</strong>, plus default MSFS 2024 &amp; 2020 aircraft.</p>
+          <p><strong>Tested with:</strong> Fenix A320, PMDG 737, and iFly 737 MAX. Other MSFS 2024 &amp; 2020 aircraft work via standard SimConnect signals &mdash; custom switches and lights may vary by add-on.</p>
+        </details>
+        <details>
+          <summary>Does it work on Xbox or PS5?</summary>
+          <p>No &mdash; console editions of MSFS do not allow external companion apps or Community folder addons. FlightVoice Ultimate is for <strong>Windows 10 / 11 PC only</strong>.</p>
         </details>
         <details>
           <summary>Does it affect FPS?</summary>
@@ -1832,10 +1854,10 @@ body:has(#flight_log.active) #btn-start-server {
 
       <div class="lp-final-cta">
         <h2>Ready for your next flight?</h2>
-        <p>Free for MSFS 2024 &amp; 2020 on Windows 10 / 11 (64-bit). Takes less than a minute to set up.</p>
-        <a class="lp-btn" href="https://github.com/asidhiqe/FlightVoice-Releases/releases/latest" data-tip="Download latest Windows installer from GitHub Releases">
+        <p>Free for MSFS 2024 &amp; 2020 on Windows 10 / 11 PC (64-bit). Takes less than a minute to set up.</p>
+        <a class="lp-btn" href="https://github.com/asidhiqe/FlightVoice-Releases/releases/latest" target="_blank" rel="noopener noreferrer" data-tip="Open latest Windows installer release on GitHub (new tab)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download latest installer
+          Download for Windows
         </a>
       </div>
     </div>
